@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trinity</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <button class="icon-btn burger" id="menuBtn" aria-label="Menü"><svg class="i" data-icon="menu"></svg></button>
+    <a class="brand" href="#/"><span class="brand-mark"><img src="favicon.svg" alt="" /></span>
+      <span class="brand-text"><b>Trinity</b><small>Patch yönetimi</small></span></a>
+    <div class="masthead-right">
+      <span class="muted sm" id="scanInfo" role="status"></span>
+      <button class="btn sm" id="scanBtn"><svg class="i" data-icon="refresh"></svg>Şimdi tara</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Açık / koyu tema"><svg class="i" data-icon="theme"></svg></button>
+      <button class="btn sm hidden" id="logoutBtn">Çıkış</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Ana menü">
+      <a href="#/" data-route=""><svg class="i" data-icon="dashboard"></svg>Özet</a>
+      <a href="#/aksiyonlar" data-route="aksiyonlar"><svg class="i" data-icon="list"></svg>Aksiyonlar<span class="badge hidden" id="navActions"></span></a>
+      <a href="#/cve" data-route="cve"><svg class="i" data-icon="shield"></svg>CVE'ler</a>
+      <a href="#/sunucular" data-route="sunucular"><svg class="i" data-icon="servers"></svg>Sunucular</a>
+      <a href="#/talepler" data-route="talepler"><svg class="i" data-icon="list"></svg>Yama talepleri</a>
+      <a href="#/kontroller" data-route="kontroller"><svg class="i" data-icon="refresh"></svg>Kontroller</a>
+      <a href="#/api" data-route="api"><svg class="i" data-icon="code"></svg>API</a>
+      <a href="#/ayarlar" data-route="ayarlar"><svg class="i" data-icon="sliders"></svg>Ayarlar</a>
+    </nav>
+    <main class="page">
+      <div id="banner"></div>
+      <div id="view"></div>
+    </main>
+  </div>
+  <div class="login-screen hidden" id="login">
+    <div class="login-box">
+      <h1>Trinity</h1>
+      <p class="muted" id="loginHint"></p>
+      <form class="form" id="loginForm">
+        <label>Kullanıcı adı<input class="input" name="username" autocomplete="username" required /></label>
+        <label>Parola<input class="input" name="password" type="password" autocomplete="current-password" required /></label>
+        <div class="alert danger hidden" id="loginError" role="alert"></div>
+        <button class="btn primary block" type="submit">Giriş yap</button>
+      </form>
+    </div>
+  </div>
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box wide">
+      <div class="card-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose" aria-label="Kapat">✕</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

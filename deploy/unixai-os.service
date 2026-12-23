@@ -1,0 +1,24 @@
+# Trinity - systemd servisi
+# deploy/install.sh tarafından __APP__ / __PYTHON__ doldurularak /etc/systemd/system/unixai-os.service olarak kurulur.
+[Unit]
+Description=Trinity - Red Hat Satellite ile patch yönetimi
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=__APP__
+ExecStart=__PYTHON__ __APP__/server.py
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=5
+# Sertleştirme: uygulama yalnızca data/ ve logs/ dizinlerine yazar
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=__APP__/data __APP__/logs
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
